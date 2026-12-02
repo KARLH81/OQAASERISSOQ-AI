@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-10",
+  "updated_at": "2026-12-02",
   "policy": {
     "default": "deny",
     "public_availability_is_permission": false,
@@ -14,7 +14,9 @@
       "source_url": "https://oqaasileriffik.gl/en/langtech/",
       "permission_status": "pending",
       "rights_reviewed": false,
-      "allowed_uses": ["reference"],
+      "allowed_uses": [
+        "reference"
+      ],
       "training_allowed": false,
       "redistribution_allowed": false,
       "commercial_use_allowed": false,
@@ -28,7 +30,11 @@
       "source_url": "https://github.com/giellalt/lang-kal",
       "permission_status": "license_documented_for_software",
       "rights_reviewed": false,
-      "allowed_uses": ["reference", "integration_testing", "app_store_distribution_subject_to_gpl"],
+      "allowed_uses": [
+        "reference",
+        "integration_testing",
+        "app_store_distribution_subject_to_gpl"
+      ],
       "training_allowed": false,
       "redistribution_allowed": false,
       "commercial_use_allowed": false,
@@ -39,7 +45,9 @@
         "exception_commit": "94171339eab695c6eae41f35c97be5516065614b",
         "exception_url": "https://github.com/giellalt/lang-kal/commit/94171339eab695c6eae41f35c97be5516065614b"
       },
-      "notes": "The exception helps app-store distribution when GPL source remains available. It is not recorded here as permission for model training, closed-source reuse, or unrestricted redistribution."
+      "notes": "The exception helps app-store distribution when GPL source remains available. It is not recorded here as permission for model training, closed-source reuse, or unrestricted redistribution. OQAASERISSOQ keeps GiellaLT code outside the app and can call a separately deployed, reviewed HTTPS analyzer only after KALAALLISUT_ANALYZER_RIGHTS_APPROVED=true.",
+      "integration_status": "external_service_adapter_ready",
+      "pinned_commit": "27f62196624448472fd69c33611b6cb7f8ed8e81"
     },
     {
       "id": "giellalt-regtest-kal",
@@ -47,7 +55,9 @@
       "source_url": "https://github.com/giellalt/regtest-kal",
       "permission_status": "pending",
       "rights_reviewed": false,
-      "allowed_uses": ["reference"],
+      "allowed_uses": [
+        "reference"
+      ],
       "training_allowed": false,
       "redistribution_allowed": false,
       "commercial_use_allowed": false,
@@ -61,7 +71,9 @@
       "source_url": "https://divvun.no/",
       "permission_status": "pending",
       "rights_reviewed": false,
-      "allowed_uses": ["reference"],
+      "allowed_uses": [
+        "reference"
+      ],
       "training_allowed": false,
       "redistribution_allowed": false,
       "commercial_use_allowed": false,
@@ -75,13 +87,49 @@
       "source_url": null,
       "permission_status": "conditional_human_review",
       "rights_reviewed": false,
-      "allowed_uses": ["candidate_preview"],
+      "allowed_uses": [
+        "candidate_preview"
+      ],
       "training_allowed": false,
       "redistribution_allowed": false,
       "commercial_use_allowed": false,
       "withdrawal_method_confirmed": false,
       "privacy_review_status": "required_per_item",
       "notes": "Each item needs provenance, contributor consent, allowed use, withdrawal method, privacy review and human language review. No automatic promotion."
+    },
+    {
+      "id": "norynta-kalaallisut-speech-pilot",
+      "name": "Norynta Kalaallisut speech pilot",
+      "source_url": "https://www.norynta.com/data/languages/kl/",
+      "permission_status": "contract_review_pending",
+      "rights_reviewed": false,
+      "allowed_uses": [
+        "contract_review",
+        "sample_evaluation_after_delivery"
+      ],
+      "training_allowed": false,
+      "redistribution_allowed": false,
+      "commercial_use_allowed": false,
+      "withdrawal_method_confirmed": false,
+      "privacy_review_status": "contract_text_not_yet_verified",
+      "proposed_scope": {
+        "accepted_hours": 10,
+        "variety": "standard West Greenlandic read speech",
+        "separate_evaluation_share_approx_percent": 10,
+        "per_file_region_and_dialect_labels": true,
+        "per_file_manifest": true
+      },
+      "proposed_license": [
+        "non-exclusive",
+        "worldwide",
+        "perpetual",
+        "AI training",
+        "evaluation",
+        "commercial apps",
+        "derived datasets",
+        "trained-model distribution"
+      ],
+      "notes": "The 2026-12-02 email says the combined order and data licence is ready. No signature, payment, collection, delivery, training approval or raw-data redistribution approval is recorded. Keep fail-closed until the full clauses, speaker consent, withdrawal effects, retention/deletion, prompt rights and privacy/security terms are reviewed."
     }
   ]
 }
