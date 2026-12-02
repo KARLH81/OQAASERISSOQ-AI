@@ -64,3 +64,44 @@ test('child mode makes an original age-appropriate Kalaallisut song', async () =
     if(oldKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = oldKey;
   }
 });
+
+
+test('reviewed Kalaallisut analyzer is optional and rights-gated', async () => {
+  const oldKey = process.env.OPENAI_API_KEY;
+  const oldUrl = process.env.KALAALLISUT_ANALYZER_URL;
+  const oldRights = process.env.KALAALLISUT_ANALYZER_RIGHTS_APPROVED;
+  const oldFetch = globalThis.fetch;
+  try {
+    process.env.OPENAI_API_KEY = 'test-only';
+    process.env.KALAALLISUT_ANALYZER_URL = 'https://analyzer.example.test/analyze';
+    delete process.env.KALAALLISUT_ANALYZER_RIGHTS_APPROVED;
+    const calls = [];
+    globalThis.fetch = async (url, options) => {
+      calls.push({url:String(url), body:JSON.parse(options.body)});
+      return {ok:true,json:async()=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Ajunngilaq'}]}]})};
+    };
+    await call({text:'misiliineq',tool:'Allanneq'});
+    assert.equal(calls.length, 1);
+    assert.match(calls[0].url, /api\.openai\.com/);
+
+    process.env.KALAALLISUT_ANALYZER_RIGHTS_APPROVED = 'true';
+    calls.length = 0;
+    globalThis.fetch = async (url, options) => {
+      calls.push({url:String(url), body:JSON.parse(options.body)});
+      if (String(url).includes('analyzer.example.test')) {
+        return {ok:true,json:async()=>({normalized:'misiliineq',issues:[{type:'spelling',message:'Human review required'}]})};
+      }
+      return {ok:true,json:async()=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Ajunngilaq'}]}]})};
+    };
+    await call({text:'misiliineq',tool:'Allanneq'});
+    assert.equal(calls.length, 2);
+    assert.deepEqual(calls[0].body,{language:'kal',text:'misiliineq'});
+    assert.match(calls[1].body.input,/Untrusted Kalaallisut analyzer diagnostics/);
+    assert.match(calls[1].body.input,/Human review required/);
+  } finally {
+    globalThis.fetch = oldFetch;
+    if(oldKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = oldKey;
+    if(oldUrl === undefined) delete process.env.KALAALLISUT_ANALYZER_URL; else process.env.KALAALLISUT_ANALYZER_URL = oldUrl;
+    if(oldRights === undefined) delete process.env.KALAALLISUT_ANALYZER_RIGHTS_APPROVED; else process.env.KALAALLISUT_ANALYZER_RIGHTS_APPROVED = oldRights;
+  }
+});
