@@ -25,3 +25,8 @@ Language work can proceed with original or explicitly licensed examples and huma
 - [Future-proof architecture decisions](docs/ARCHITECTURE_DECISIONS.md)
 - [Samsung S25 internal beta checklist](docs/SAMSUNG_S25_BETA_TEST.md)
 - [Kalaallisut human-review worksheet](docs/KALAALLISUT_HUMAN_REVIEW_TEMPLATE.md)
+
+
+## Optional Kalaallisut analyzer
+
+The backend can use a separately deployed HTTPS Kalaallisut analyzer as an optional quality aid. No GiellaLT source code or corpus is copied into this repository. The adapter remains off unless both `KALAALLISUT_ANALYZER_URL` is set and `KALAALLISUT_ANALYZER_RIGHTS_APPROVED=true`. Analyzer findings are suggestions only and never replace human review. See [the integration and rights note](docs/KALAALLISUT_ANALYZER_INTEGRATION.md).
